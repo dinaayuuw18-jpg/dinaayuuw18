@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="#">Portofolio</a>
+
+        <div class="navbar-nav">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="makanan.html">Makanan Favorit</a>
+            <a class="nav-link" href="video.html">Video Kampus</a>
+            <a class="nav-link" href="kontak.html">Kontak</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-6">
+
+                <div class="card shadow">
+
+                    <div class="card-body">
+
+                        <h2 class="text-center mb-4">
+                            Form Registrasi
+                        </h2>
+
+                        <form method="get" onsubmit="return validasi()">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Nama
+                                </label>
+
+                                <input type="text" id="nama" class="form-control" placeholder="Masukkan nama">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>
+                                    Email
+                                </label>
+
+                                <input type="text" id="email" class="form-control" placeholder="Masukkan email">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>
+                                    Password
+                                </label>
+
+                                <input type="password" id="password" class="form-control"
+                                    placeholder="Masukkan password">
+
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+
+                                Submit
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row justify-content-center mt-5">
+
+            <div class="col-md-8">
+
+                <table class="table table-bordered table-striped bg-white" id="tabelData">
+
+                    <thead class="thead-dark">
+
+                        <tr>
+
+                            <th>
+                                Nama
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Password
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="bg-primary text-white text-center p-3 mt-4">
+
+        <p class="mb-0">
+            © 2026 Dina Ayu | Teknik Informatika
+        </p>
+
+    </footer>
+
+    <script>
+
+        function validasi() {
+
+            var nama = document.getElementById("nama").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+
+            if (nama == "") {
+                alert("Nama tidak boleh kosong!");
+                return false;
+            }
+
+            if (email == "") {
+                alert("Email tidak boleh kosong!");
+                return false;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("Email harus mengandung @ dan .");
+                return false;
+            }
+
+            if (password == "") {
+                alert("Password tidak boleh kosong!");
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert("Password minimal 6 karakter!");
+                return false;
+            }
+
+            var tabel = document.getElementById("tabelData")
+                .getElementsByTagName('tbody')[0];
+
+            var baris = tabel.insertRow();
+
+            var kolom1 = baris.insertCell(0);
+            var kolom2 = baris.insertCell(1);
+            var kolom3 = baris.insertCell(2);
+
+            kolom1.innerHTML = nama;
+            kolom2.innerHTML = email;
+            kolom3.innerHTML = "*".repeat(password.length);
+
+            document.getElementById("nama").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("password").value = "";
+
+            return false;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
